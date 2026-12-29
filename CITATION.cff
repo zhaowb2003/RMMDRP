@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use RMMDRP, please cite the accompanying manuscript."
 title: "RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning"
 type: software
+license: MIT
 version: "1.0.0"
 repository-code: "https://github.com/zhaowb2003/RMMDRP"
 authors:

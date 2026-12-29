@@ -94,3 +94,7 @@ If you use RMMDRP, please cite the accompanying manuscript. Citation metadata ar
 > Jun Yang, Huiyan Xu, Wenbo Zhao, Yingying Yu, Jingyang Li, Kejun Zhong, Bo Kong, Xiaochen Bo, Song He, Peng Zan and Zanxian Xia. *RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning*.
 
 Jun Yang, Huiyan Xu and Wenbo Zhao contributed equally.
+
+## License
+
+The RMMDRP source code is available under the [MIT License](LICENSE). The GDSC and PRISM datasets remain subject to their respective providers' terms of use.
