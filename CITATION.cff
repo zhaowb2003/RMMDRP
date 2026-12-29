@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use RMMDRP, please cite the accompanying manuscript."
+title: "RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/zhaowb2003/RMMDRP"
+authors:
+  - name: RMMDRP contributors
+preferred-citation:
+  type: unpublished
+  title: "RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning"
+  authors:
+    - {family-names: Yang, given-names: Jun}
+    - {family-names: Xu, given-names: Huiyan}
+    - {family-names: Zhao, given-names: Wenbo}
+    - {family-names: Yu, given-names: Yingying}
+    - {family-names: Li, given-names: Jingyang}
+    - {family-names: Zhong, given-names: Kejun}
+    - {family-names: Kong, given-names: Bo}
+    - {family-names: Bo, given-names: Xiaochen}
+    - {family-names: He, given-names: Song}
+    - {family-names: Zan, given-names: Peng}
+    - {family-names: Xia, given-names: Zanxian}
