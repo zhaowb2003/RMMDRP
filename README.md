@@ -16,13 +16,6 @@ The framework consists of three core components:
 2. **Cell Line Representation Module**: Fuses the three omics features (expression, mutation, methylation) through a VAE-based fusion mechanism.
 3. **Cross-Modal Attention Module**: Employs a Bidirectional Attention Network (BAN) to capture drug–cell line interactions and produce binary classification logits.
 
-The Morgan input and two-class output above describe the [classification model](rmmdrp/models/tcga.py). The [regression model](rmmdrp/models/model.py) used below predicts one value per drug–cell line pair. Its drug representation depends on the dataset.
-
-| Dataset | Cell lines | Drugs | Observed pairs | Drug representation | Prediction target |
-| --- | ---: | ---: | ---: | --- | --- |
-| [GDSC](data/gdsc_preprocessed) | 544 | 228 | 108,879 | 512-dimensional Uni-Mol embedding | ln(IC50) |
-| [PRISM](data/prism_preprocessed) | 614 | 1,610 | 763,902 | 2,048-dimensional Morgan fingerprint | Standardized drug activity |
-
 Both datasets read the shared omics matrices from `data/gdsc_preprocessed/`. The loader selects cell lines by DepMap ID and matches drug features by PubChem CID. Keep both data directories when training on PRISM.
 
 ## Installation
@@ -37,7 +30,9 @@ conda activate rmmdrp
 python -m pip install -r requirements.txt
 ```
 
-## Training
+## Quick Start
+
+You can train the model on GDSC or PRISM dataset.
 
 ### GDSC
 
@@ -45,15 +40,11 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Each run uses 87,103 pairs for training, 10,888 for validation and 10,888 for testing.
-
 ### PRISM
 
 ```bash
 python main.py --dataset PRISM
 ```
-
-Each run uses 611,121 pairs for training, 76,390 for validation and 76,391 for testing.
 
 ### Evaluation protocol
 
@@ -74,24 +65,50 @@ Each invocation writes to a new directory under `output_dir/<dataset>/<timestamp
 | `seed_<seed>/history.csv` | Per-epoch training and validation metrics |
 | `seed_<seed>/best_model_seed_<seed>` | Checkpoint selected on the validation set |
 
-## Reference results
-
-These are the mean ± population standard deviation of five runs of this implementation. Select a dataset to inspect the individual runs.
-
-| Dataset | RMSE ↓ | MAE ↓ | R² ↑ | PCC ↑ |
-| --- | ---: | ---: | ---: | ---: |
-| [GDSC](results/GDSC.csv) | 0.9100 ± 0.0109 | 0.6742 ± 0.0038 | 0.8927 ± 0.0020 | 0.9453 ± 0.0011 |
-| [PRISM](results/PRISM.csv) | 0.5233 ± 0.0049 | 0.3631 ± 0.0023 | 0.7209 ± 0.0045 | 0.8494 ± 0.0026 |
-
 ## Additional analyses
 
-The code also supports missing-modality evaluation, cold-start splits, ablation studies, external evaluation, a breast cancer case study and TCGA classification. Only GDSC and PRISM training data are included. Some analyses require additional study-specific inputs or pretrained checkpoints.
+Only GDSC and PRISM training data are included. The breast cancer case study and external evaluations require additional data.
+
+### GDSC experiments
+
+```bash
+python main.py --experiment missing_omics   # Missing-modality evaluation
+python main.py --split cellcoldstart        # Unseen cell lines
+python main.py --split drugcoldstart        # Unseen drugs
+python main.py --split drugcellcoldstart    # Unseen cell lines and drugs
+python main.py --experiment ablation        # Ablation studies after GDSC training
+python main.py --experiment breast_holdout  # Breast cancer case study
+```
+
+### CCLE external evaluation
+
+Test a GDSC-trained model on the independent CCLE dataset.
+
+```bash
+python main.py --dataset CCLE --external_test GDSC
+```
+
+### TCGA external evaluation
+
+Evaluate pretrained classifiers on TCGA clinical data. The classifier checkpoints are not included.
+
+```bash
+python evaluate_tcga.py
+```
+
+The script saves metrics, ROC curves and precision–recall curves under `output_dir/TCGA/`.
 
 ## Citation
 
-If you use RMMDRP, please cite the accompanying manuscript. Citation metadata are available in [CITATION.cff](CITATION.cff).
+If you use this work in your research, please cite:
 
-> Jun Yang, Huiyan Xu, Wenbo Zhao, Yingying Yu, Jingyang Li, Kejun Zhong, Bo Kong, Xiaochen Bo, Song He, Peng Zan and Zanxian Xia. *RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning*.
+```
+@article{RMMDRP,
+  title  = {RMMDRP: Robust Multimodal Drug Response Prediction via Missing Modality Learning},
+  author = {Yang, Jun and Xu, Huiyan and Zhao, Wenbo and Yu, Yingying and Li, Jingyang and Zhong, Kejun and Kong, Bo and Bo, Xiaochen and He, Song and Zan, Peng and Xia, Zanxian},
+  year = {2027}
+}
+```
 
 Jun Yang, Huiyan Xu and Wenbo Zhao contributed equally.
 
