@@ -8,7 +8,7 @@ This repository includes the preprocessed **GDSC** and **PRISM** datasets, train
 
 ## Model Architecture
 
-![RMMDRP Framework](RMMDRP.png)
+![RMMDRP Framework](data/assets/RMMDRP.png)
 
 The framework consists of three core components:
 
